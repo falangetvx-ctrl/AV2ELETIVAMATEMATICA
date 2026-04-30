@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apostila Falange — Desafio dos Números 2</title>
+<style>
+:root{
+  --paper:#fffdf2;--ink:#1f2937;--blue:#2563eb;--violet:#7c3aed;
+  --sky:#4fc3f7;--yellow:#facc15;--red:#ef4444;--green:#66bb6a;
+  --orange:#f97316;--border:#111827;--shadow:0 10px 30px rgba(0,0,0,.18)
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:auto;overflow-y:auto}
+body{background:#eef2ff;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.topbar{width:210mm;max-width:calc(100vw - 16px);margin:12px auto;background:#fff;padding:10px 14px;border:2px solid #bfdbfe;border-radius:14px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topbar strong{color:var(--violet);font-size:15px}
+.print-btn{border:none;background:linear-gradient(135deg,var(--violet),var(--blue));color:#fff;font-weight:900;font-size:15px;padding:10px 18px;border-radius:999px;cursor:pointer}
+.page{width:210mm;min-height:297mm;margin:0 auto 12px auto;padding:9mm 10mm 14mm 10mm;background:var(--paper);position:relative;overflow:visible;box-shadow:var(--shadow);break-after:page;page-break-after:always;display:flex;flex-direction:column}
+.page:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 16% 6%,rgba(124,58,237,.16),transparent 22%),radial-gradient(circle at 88% 12%,rgba(79,195,247,.14),transparent 24%),radial-gradient(circle at 9% 92%,rgba(250,204,21,.14),transparent 24%);pointer-events:none}
+.content{position:relative;z-index:1;flex:1}
+.header{border:2px solid var(--border);border-radius:14px;background:#fff;padding:7px 10px;text-align:center;margin-bottom:7px;break-inside:avoid;page-break-inside:avoid}
+.kicker{font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--violet)}
+h1{margin:2px 0;color:var(--violet);font-size:22px;line-height:1.05}
+.subtitle{margin:0;font-size:12px;font-weight:800;color:#374151}
+.bars{display:flex;gap:5px;margin:6px auto 0 auto;justify-content:center}
+.bar{width:42px;height:6px;border-radius:999px}.violet{background:var(--violet)}.blue{background:var(--blue)}.sky{background:var(--sky)}.yellow{background:var(--yellow)}.red{background:var(--red)}
+.student-box{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff;border:2px dashed var(--blue);border-radius:12px;padding:6px 7px;margin-bottom:6px;break-inside:avoid;page-break-inside:avoid}
+.student-box .full{grid-column:1/-1}
+.line{border-bottom:2px solid #111827;height:21px;font-size:12px;font-weight:800;display:flex;align-items:flex-end}
+.section{background:#fff;border:2px solid #e5e7eb;border-radius:12px;padding:7px 9px;margin:5px 0;page-break-inside:avoid;break-inside:avoid}
+.section-title{display:flex;align-items:center;gap:6px;margin:0 0 4px 0;color:#111827;font-size:15.5px;line-height:1.12}
+.badge{display:inline-block;padding:3px 8px;border-radius:999px;background:var(--violet);color:#fff;font-size:10px;font-weight:900;text-transform:uppercase;white-space:nowrap}
+.badge.green{background:var(--green);color:#0b2a12}.badge.blue{background:var(--blue)}.badge.orange{background:var(--orange)}.badge.gold{background:var(--yellow);color:#111}.badge.red{background:var(--red)}
+p{margin:3px 0;line-height:1.22;font-size:12.4px}
+.explain{background:#eef2ff;border-left:5px solid var(--violet);padding:6px 8px;border-radius:9px;font-size:12.4px;line-height:1.25}
+.highlight{color:var(--violet);font-size:17px;font-weight:1000}
+.options{display:grid;gap:5px;margin-top:5px}
+.option{border:2px solid #d1d5db;border-radius:10px;padding:6px 8px;font-weight:800;background:#f9fafb;font-size:12.4px}
+.word-bank{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}
+.word{border:2px solid #c4b5fd;background:#f5f3ff;padding:4px 10px;border-radius:999px;font-weight:900;font-size:12px}
+.eq-box{border:2px dashed #9ca3af;border-radius:12px;background:#f9fafb;padding:7px;margin:5px 0;font-weight:900;text-align:center;font-size:16px}
+.shoe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:6px}
+.shoe-card{border:2px solid #d1d5db;border-radius:12px;background:#fff;padding:7px;text-align:center;font-weight:900}
+.shoe{font-size:30px;display:block}
+.answer-lines{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:6px}
+.answer-line{border-bottom:2px solid #111827;height:24px;font-size:12px;font-weight:800;display:flex;align-items:flex-end}
+.table{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.2px;font-weight:900;background:#fff}.table td,.table th{border:2px solid #d1d5db;padding:6px;text-align:center}.table th{background:#f5f3ff;color:#4c1d95}
+.footer{position:relative;display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:900;color:#374151;z-index:2;margin-top:auto;padding-top:5px}
+.page-number{width:26px;height:26px;border:2px dashed var(--violet);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--violet);background:#fff}
+@media print{body{background:#fff}.topbar{display:none}.page{width:210mm;min-height:297mm;margin:0;padding:9mm 10mm 14mm 10mm;box-shadow:none;page-break-after:always;break-after:page;overflow:visible}.page:last-child{page-break-after:auto;break-after:auto}@page{size:A4;margin:0}}
+@media screen and (max-width:1024px){body{padding:8px}.topbar{width:100%;max-width:100%;margin:8px auto 12px auto}.page{width:100%;max-width:100%;min-height:auto;margin:0 auto 12px auto;padding:14px 14px 20px 14px;overflow:visible;page-break-after:auto;break-after:auto}.student-box,.answer-lines,.shoe-grid{grid-template-columns:1fr}.page-number{width:30px;height:30px}}
+</style>
+</head>
+<body>
+<div class="topbar"><strong>👟 Apostila Falange — Desafio dos Números 2 - Avaliação 2</strong><button class="print-btn" onclick="window.print()">🖨️ Imprimir / Salvar em PDF</button></div>
+
+<section class="page"><div class="content">
+<header class="header"><div class="kicker">Eletiva — Turma 332 Avaliação 2 • Noite Regular</div><h1>Desafio dos Números 2</h1><p class="subtitle">Sapatos lógicos • Operações fundamentais • Raciocínio algébrico inicial</p><div class="bars"><span class="bar violet"></span><span class="bar blue"></span><span class="bar sky"></span><span class="bar yellow"></span><span class="bar red"></span></div></header>
+<div class="student-box"><div class="full line">Nome: </div><div class="line">Escola: </div><div class="line">Turma: 332 — Noite Regular</div></div>
+<section class="section"><h2 class="section-title">📘 <span class="badge blue">Assunto</span> Sapatos lógicos</h2><div class="explain"><p>Nesta segunda apostila da eletiva <span class="highlight">Desafio dos Números</span>, vamos resolver desafios em que cada sapato representa um valor secreto.</p><p>O aluno deve observar as pistas, descobrir o valor de cada símbolo e usar esse valor para responder à pergunta final. A atividade desenvolve <b>raciocínio lógico</b>, <b>substituição</b>, <b>cálculo mental</b> e <b>estratégia matemática</b>.</p></div></section>
+<section class="section"><h2 class="section-title">🎯 <span class="badge green">Como resolver</span></h2><div class="options"><div class="option">1. Comece pela linha mais fácil, geralmente aquela com símbolos repetidos.</div><div class="option">2. Descubra o valor de um sapato por vez.</div><div class="option">3. Substitua o valor descoberto nas outras pistas.</div><div class="option">4. Confira a operação antes de escrever a resposta final.</div></div></section>
+<section class="section"><h2 class="section-title">👟 <span class="badge gold">Símbolos usados</span></h2><div class="shoe-grid"><div class="shoe-card"><span class="shoe">👟</span>Tênis</div><div class="shoe-card"><span class="shoe">👠</span>Salto</div><div class="shoe-card"><span class="shoe">👞</span>Sapato social</div><div class="shoe-card"><span class="shoe">🥿</span>Alpargata</div><div class="shoe-card"><span class="shoe">👡</span>Mocassim</div><div class="shoe-card"><span class="shoe">🥾</span>Bota</div></div></section>
+</div><footer class="footer"><span>Falange Educacional</span><span class="page-number">1</span><span>Uso pedagógico</span></footer></section>
+
+<section class="page"><div class="content">
+<header class="header"><div class="kicker">Fase 1 — Adição</div><h1>Descubra os valores</h1><p class="subtitle">Use pistas simples de soma</p><div class="bars"><span class="bar violet"></span><span class="bar blue"></span><span class="bar sky"></span><span class="bar yellow"></span><span class="bar red"></span></div></header>
+<section class="section"><h2 class="section-title">➕ <span class="badge blue">Atividade 1</span> Adição lógica</h2><p>Descubra o valor de cada sapato e responda à pergunta final.</p><div class="eq-box">👟 + 👟 = 16</div><div class="eq-box">👟 + 👠 = 21</div><div class="eq-box">👠 + 👞 = 18</div><div class="eq-box">👞 + 🥾 = 15</div><p><b>Quanto vale a bota?</b></p><div class="answer-line"></div></section>
+<section class="section"><h2 class="section-title">🧠 <span class="badge green">Registro da estratégia</span></h2><p>Explique qual sapato você descobriu primeiro.</p><div class="answer-lines"><div class="answer-line"></div><div class="answer-line"></div></div></section>
+<section class="section"><h2 class="section-title">✍️ <span class="badge gold">Crie outra pista</span></h2><p>Crie uma nova conta usando dois sapatos da atividade.</p><div class="answer-line"></div></section>
+</div><footer class="footer"><span>Falange Educacional</span><span class="page-number">2</span><span>Uso pedagógico</span></footer></section>
+
+<section class="page"><div class="content">
+<header class="header"><div class="kicker">Fase 2 — Subtração e multiplicação</div><h1>Operações combinadas</h1><p class="subtitle">Atenção à ordem e às pistas</p><div class="bars"><span class="bar violet"></span><span class="bar blue"></span><span class="bar sky"></span><span class="bar yellow"></span><span class="bar red"></span></div></header>
+<section class="section"><h2 class="section-title">➖ <span class="badge orange">Atividade 2</span> Subtração lógica</h2><div class="eq-box">👞 - 👟 = 7</div><div class="eq-box">👟 + 👟 = 10</div><div class="eq-box">👞 - 👠 = 9</div><div class="eq-box">👠 - 🥿 = 3</div><p><b>Quanto vale a alpargata?</b></p><div class="answer-line"></div></section>
+<section class="section"><h2 class="section-title">✖️ <span class="badge red">Atividade 3</span> Multiplicação lógica</h2><div class="eq-box">👟 × 👟 = 25</div><div class="eq-box">👟 × 👠 = 35</div><div class="eq-box">👠 × 👡 = 42</div><div class="eq-box">👡 × 🥾 = 24</div><p><b>Quanto vale a bota?</b></p><div class="answer-line"></div></section>
+</div><footer class="footer"><span>Falange Educacional</span><span class="page-number">3</span><span>Uso pedagógico</span></footer></section>
+
+<section class="page"><div class="content">
+<header class="header"><div class="kicker">Fase 3 — Divisão, potência e raiz</div><h1>Desafios avançados</h1><p class="subtitle">Resolver por etapas</p><div class="bars"><span class="bar violet"></span><span class="bar blue"></span><span class="bar sky"></span><span class="bar yellow"></span><span class="bar red"></span></div></header>
+<section class="section"><h2 class="section-title">➗ <span class="badge blue">Atividade 4</span> Divisão</h2><div class="eq-box">👟 + 👟 = 12</div><div class="eq-box">36 ÷ 👟 = 👠</div><div class="eq-box">👠 + 👞 = 10</div><p><b>Quanto vale o sapato social?</b></p><div class="answer-line"></div></section>
+<section class="section"><h2 class="section-title">² <span class="badge orange">Atividade 5</span> Potência</h2><div class="eq-box">👟² = 16</div><div class="eq-box">👟 + 👠 = 10</div><div class="eq-box">👠² = 36</div><p><b>Quanto vale o salto?</b></p><div class="answer-line"></div></section>
+<section class="section"><h2 class="section-title">√ <span class="badge green">Atividade 6</span> Raiz quadrada</h2><div class="eq-box">√49 = 👟</div><div class="eq-box">👟 + 👠 = 12</div><div class="eq-box">√25 = 🥾</div><p><b>Quanto vale o salto?</b></p><div class="answer-line"></div></section>
+</div><footer class="footer"><span>Falange Educacional</span><span class="page-number">4</span><span>Uso pedagógico</span></footer></section>
+
+<section class="page"><div class="content">
+<header class="header"><div class="kicker">Fechamento</div><h1>Desafio final dos sapatos</h1><p class="subtitle">Criação e reflexão matemática</p><div class="bars"><span class="bar violet"></span><span class="bar blue"></span><span class="bar sky"></span><span class="bar yellow"></span><span class="bar red"></span></div></header>
+<section class="section"><h2 class="section-title">🎯 <span class="badge red">Atividade 7</span> Crie seu próprio desafio</h2><p>Escolha três sapatos e crie três pistas para que um colega descubra o valor final.</p><table class="table"><tr><th>Sapato</th><th>Valor secreto</th></tr><tr><td>1º sapato</td><td></td></tr><tr><td>2º sapato</td><td></td></tr><tr><td>3º sapato</td><td></td></tr></table><p><b>Pistas:</b></p><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div><p><b>Pergunta final:</b></p><div class="answer-line"></div></section>
+<section class="section"><h2 class="section-title">✅ <span class="badge green">Autoavaliação</span></h2><div class="options"><div class="option">( &nbsp; ) Descobri valores usando pistas.</div><div class="option">( &nbsp; ) Substituí valores corretamente.</div><div class="option">( &nbsp; ) Conferi minhas operações.</div><div class="option">( &nbsp; ) Consegui criar um desafio próprio.</div></div></section>
+<section class="section"><h2 class="section-title">📌 <span class="badge violet">Orientação pedagógica</span></h2><p>Esta apostila adapta o jogo “Sapatos Lógicos Premium” para versão impressa, mantendo o foco em raciocínio lógico, operações fundamentais, substituição de valores, pensamento algébrico inicial e criação de problemas.</p></section>
+</div><footer class="footer"><span>Falange Educacional</span><span class="page-number">5</span><span>Uso pedagógico</span></footer></section>
+</body>
+</html>
